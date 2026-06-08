@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanishka ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #ff9ec4, #ffc7dd, #ffd9ea);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: fixed;
+            font-size: 24px;
+            animation: float 8s linear infinite;
+            z-index: -1;
+        }
+        @keyframes float {
+            from { transform: translateY(110vh); }
+            to { transform: translateY(-20vh); }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            width: min(95%, 450px);
+            z-index: 10;
+        }
+
+        .hidden { display: none; }
+
+        h1, h2, .pink-text { color: #e91e63; margin-bottom: 15px; }
+        
+        p { font-size: 18px; margin-bottom: 15px; color: #333; }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.2s;
+        }
+
+        #yes, .btn-continue { background: #e91e63; color: white; }
+        #no { background: #888; color: white; position: relative; }
+
+        select {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: 2px solid #ff9ec4;
+            margin: 5px;
+            width: 80%;
+        }
+
+        /* Teddy Video Styling (Acts like a GIF) */
+        .teddy-video {
+            width: 180px;
+            height: auto;
+            display: block;
+            margin: 15px auto;
+            border-radius: 15px;
+        }
+
+        .video-wrapper {
+            width: 100%;
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid #e91e63;
+        }
+
+        .final-video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .romantic-font {
+            font-family: 'Dancing Script', cursive;
+            font-size: 26px;
+            color: #d81b60;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE 1: QUESTION -->
+    <div id="page1" class="card">
+        <h1>❤️ Tanishka ❤️</h1>
+        <p><b>Kya aap mere saath chaap khane chalegi? 😋❤️</b></p>
+        <button id="yes">Yes ❤️</button>
+        <button id="no">No 🙈</button>
+    </div>
+
+    <!-- PAGE 2: THANK YOU -->
+    <div id="page2" class="card hidden">
+        <h1>🥳 Hey Hey!</h1>
+        <p class="pink-text"><b>Thank God you said yes! ❤️</b></p>
+        <!-- Auto-playing looping video (acting as GIF) -->
+        <video class="teddy-video" autoplay loop muted playsinline>
+            <source src="teddy1.mp4" type="video/mp4">
+        </video>
+        <button class="btn-continue" onclick="next(3)">Continue ❤️</button>
+    </div>
+
+    <!-- PAGE 3: SELECTION -->
+    <div id="page3" class="card hidden">
+        <h1>Great! ❤️</h1>
+        <p>Pick a time:</p>
+        <select id="date"><option>13 June</option><option>14 June</option></select>
+        <select id="time"><option>4:00 PM</option><option>5:00 PM</option></select>
+        <br><br>
+        <button class="btn-continue" onclick="saveData()">Continue ❤️</button>
+    </div>
+
+    <!-- PAGE 4: SUMMARY -->
+    <div id="page4" class="card hidden">
+        <h1>Yay! ❤️</h1>
+        <!-- Auto-playing looping video (acting as GIF) -->
+        <video class="teddy-video" autoplay loop muted playsinline>
+            <source src="teddy2.mp4" type="video/mp4">
+        </video>
+        <p id="summary" style="font-weight: bold; color: #e91e63; font-size: 20px;"></p>
+        <h2>😋 See you soon ❤️</h2>
+        <button class="btn-continue" onclick="startVideo()">One more thing... ❤️</button>
+    </div>
+
+    <!-- PAGE 5: FINAL VIDEO -->
+    <div id="page5" class="card hidden">
+        <div class="video-wrapper">
+            <video id="finalVideo" class="final-video" playsinline>
+                <source src="cutie.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="romantic-font">Yayy!! going out with this cutie. 🥰❤️</div>
+    </div>
+
+    <script>
+        // Floating Hearts
+        for(let i=0; i<25; i++){
+            let h = document.createElement("div");
+            h.className = "heart"; h.innerHTML = "❤️";
+            h.style.left = Math.random() * 100 + "vw";
+            h.style.animationDuration = (4 + Math.random() * 6) + "s";
+            document.body.appendChild(h);
+        }
+
+        // No Button logic
+        const noBtn = document.getElementById("no");
+        noBtn.addEventListener("click", () => {
+            noBtn.style.position = "fixed";
+            noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+            noBtn.style.top = Math.random() * (window.innerHeight - 100) + "px";
+        });
+
+        function next(num) {
+            document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+            document.getElementById('page' + num).classList.remove('hidden');
+        }
+
+        document.getElementById("yes").onclick = () => next(2);
+
+        function saveData() {
+            const d = document.getElementById("date").value;
+            const t = document.getElementById("time").value;
+            document.getElementById("summary").innerText = "Date: " + d + " | Time: " + t;
+            next(4);
+        }
+
+        function startVideo() {
+            next(5);
+            const v = document.getElementById("finalVideo");
+            v.play(); 
+        }
+    </script>
+</body>
+</html>
